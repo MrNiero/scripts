@@ -1,0 +1,16 @@
+[Unit]
+Description=AdGuard LXC Watchdog
+After=network.target pve-container.target
+Wants=pve-container.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/adguard-watchdog.sh
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=adguard-watchdog
+
+[Install]
+WantedBy=multi-user.target
